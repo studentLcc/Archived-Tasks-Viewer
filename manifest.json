@@ -1,8 +1,8 @@
 {
-  "name": "归档任务查看器",
+  "name": "归档查看",
   "id": "archived-tasks-viewer",
   "manifestVersion": 1,
-  "version": "0.4.1",
+  "version": "0.4.2",
   "minSupVersion": "16.0.0",
   "description": "以只读方式查看归档任务：可按完成日期、标签或项目分组，并查看详情和附件。",
   "hooks": [],

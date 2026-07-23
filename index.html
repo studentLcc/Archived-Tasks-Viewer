@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>归档任务查看器</title>
+    <title>归档查看</title>
     <style>
       :root {
         --bg: #f8f8f7;
@@ -656,8 +656,9 @@
     <div class="page">
       <div class="topbar">
         <h1>
-          归档任务查看器
+          归档查看
           <span class="badge">只读</span>
+          <span class="badge">v0.4.2</span>
         </h1>
         <div class="header-actions">
           <button id="reload-btn" class="primary btn-sm" type="button">重新加载</button>
@@ -710,7 +711,7 @@
         viewTask: null,
         viewMode: 'parent',
         theme: 'dark',
-        calendarView: 'week',
+        calendarView: 'month',
         calendarDate: Date.now(),
         locale: 'zh-CN',
       };
