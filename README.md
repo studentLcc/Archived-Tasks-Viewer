@@ -3,7 +3,9 @@
 [English](#english) | [中文](#中文)
 
 ## English
-Read-only Super Productivity plugin to browse archived tasks with a clean, iframe-based UI.
+Simplified Chinese localization of the read-only Super Productivity plugin for browsing archived tasks with a clean, iframe-based UI.
+
+This repository is based on [baiyina/Archived-Tasks-Viewer](https://github.com/baiyina/Archived-Tasks-Viewer).
 
 ### Compatibility
 - Super Productivity `>= 16.0.0`
@@ -23,7 +25,7 @@ Read-only Super Productivity plugin to browse archived tasks with a clean, ifram
    ```powershell
    Compress-Archive -Path * -DestinationPath archived-viewer-plugin.zip -Force
    ```
-2) Download from GitHub Releases (recommended): [Releases](https://github.com/baiyina/Archived-Tasks-Viewer/releases) → `archived-viewer-plugin-<version>.zip`, then in Super Productivity go to `Settings -> Plugins -> Upload plugin` and enable it.
+2) Download from this repository's GitHub Releases (recommended): [Releases](https://github.com/studentLcc/Archived-Tasks-Viewer/releases) → `archived-viewer-plugin-<version>.zip`, then in Super Productivity go to `Settings -> Plugins -> Upload plugin` and enable it.
    - Or, use the local zip you just built.
 3) Open sidebar `Archived tasks`:
    - Screen: `Tasks` (list) or `Calendar` (week/month)
@@ -40,13 +42,17 @@ Read-only Super Productivity plugin to browse archived tasks with a clean, ifram
 ### Notes
 - Strictly read-only; never edits tasks.
 - Tag grouping uses the first tag as the bucket key; all tags remain visible on cards.
-- Sample import file: `sample-import.json` (Super Productivity backup format) for quick testing.
 - If this plugin helps you, consider leaving a ⭐ on GitHub — it tells me it’s useful. I’ll keep polishing it and follow up in discussions when time allows.
+
+### Attribution
+This project is based on [baiyina/Archived-Tasks-Viewer](https://github.com/baiyina/Archived-Tasks-Viewer), specifically its `v0.4.0` release. Thank you to [@baiyina](https://github.com/baiyina) for the original plugin and its ongoing work.
 
 ---
 
 ## 中文
-适用于 Super Productivity 的只读插件：在 iframe 界面浏览归档任务，支持分组、过滤和详情弹窗。
+适用于 Super Productivity 的只读插件简体中文本地化版本：在 iframe 界面浏览归档任务，支持分组、过滤和详情弹窗。
+
+本项目基于 [baiyina/Archived-Tasks-Viewer](https://github.com/baiyina/Archived-Tasks-Viewer) 开发。
 
 ### 兼容性
 - Super Productivity `>= 16.0.0`
@@ -66,7 +72,7 @@ Read-only Super Productivity plugin to browse archived tasks with a clean, ifram
    ```powershell
    Compress-Archive -Path * -DestinationPath archived-viewer-plugin.zip -Force
    ```
-2) 从 GitHub Releases 下载（推荐）：[Releases](https://github.com/baiyina/Archived-Tasks-Viewer/releases) 中获取 `archived-viewer-plugin-<version>.zip`；然后在 Super Productivity 里打开 `Settings -> Plugins -> Upload plugin` 上传并启用。
+2) 从本仓库的 GitHub Releases 下载（推荐）：[Releases](https://github.com/studentLcc/Archived-Tasks-Viewer/releases) 中获取 `archived-viewer-plugin-<version>.zip`；然后在 Super Productivity 里打开 `Settings -> Plugins -> Upload plugin` 上传并启用。
    - 或使用刚才本地打包的 zip。
 3) 打开侧边栏 `Archived tasks`：
    - Screen：`Tasks`（列表）或 `Calendar`（周/月）
@@ -83,5 +89,7 @@ Read-only Super Productivity plugin to browse archived tasks with a clean, ifram
 ### 备注
 - 完全只读，不会修改任务数据。
 - 标签分组使用首个标签作为分组键，卡片仍会展示所有标签。
-- 提供测试用例 `sample-import.json`（Super Productivity 备份格式），可快速验证。
 - 如果这个插件对你有帮助，欢迎在 GitHub 点亮一个 ⭐。这会让我知道它有价值，也便于我抽空继续优化并关注讨论区。
+
+### 来源与致谢
+本项目基于 [baiyina/Archived-Tasks-Viewer](https://github.com/baiyina/Archived-Tasks-Viewer) 的 `v0.4.0` 版本进行简体中文本地化。感谢 [@baiyina](https://github.com/baiyina) 开发并持续维护原始插件。

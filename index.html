@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Archived Tasks Viewer</title>
+    <title>归档任务查看器</title>
     <style>
       :root {
         --bg: #f8f8f7;
@@ -656,44 +656,44 @@
     <div class="page">
       <div class="topbar">
         <h1>
-          Archived Tasks Viewer
-          <span class="badge">Read-only</span>
+          归档任务查看器
+          <span class="badge">只读</span>
         </h1>
         <div class="header-actions">
-          <button id="reload-btn" class="primary btn-sm" type="button">Reload</button>
+          <button id="reload-btn" class="primary btn-sm" type="button">重新加载</button>
           <span id="count" class="muted"></span>
-          <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle theme"></button>
+          <button id="theme-toggle" class="theme-btn" type="button" aria-label="切换主题"></button>
         </div>
       </div>
       <div class="toolbar">
         <div class="field">
-          <span>Screen</span>
+          <span>界面</span>
           <div class="segmented" data-field="screen">
-            <button type="button" class="seg-btn" data-value="tasks">Tasks</button>
-            <button type="button" class="seg-btn" data-value="calendar">Calendar</button>
+            <button type="button" class="seg-btn" data-value="tasks">任务</button>
+            <button type="button" class="seg-btn" data-value="calendar">日历</button>
           </div>
         </div>
         <div class="field segmented-field hide-when-calendar">
-          <span>Group by</span>
+          <span>分组方式</span>
           <div class="segmented" data-field="group">
-            <button type="button" class="seg-btn" data-value="date">Completion date</button>
-            <button type="button" class="seg-btn" data-value="tag">Tag</button>
-            <button type="button" class="seg-btn" data-value="project">Project</button>
+            <button type="button" class="seg-btn" data-value="date">完成日期</button>
+            <button type="button" class="seg-btn" data-value="tag">标签</button>
+            <button type="button" class="seg-btn" data-value="project">项目</button>
           </div>
         </div>
         <div class="field segmented-field hide-when-calendar">
-          <span>View mode</span>
+          <span>查看方式</span>
           <div class="segmented" data-field="view">
-            <button type="button" class="seg-btn" data-value="parent">Parent tasks (tree)</button>
-            <button type="button" class="seg-btn" data-value="flat">All tasks (flat)</button>
+            <button type="button" class="seg-btn" data-value="parent">父任务（树形）</button>
+            <button type="button" class="seg-btn" data-value="flat">所有任务（平铺）</button>
           </div>
         </div>
         <div class="field">
-          <span>Filter</span>
-          <input id="filter-input" type="search" placeholder="Title, notes, tag, project, subtask..." />
+          <span>筛选</span>
+          <input id="filter-input" type="search" placeholder="标题、备注、标签、项目、子任务……" />
         </div>
       </div>
-      <div id="status" class="status">Loading archived tasks...</div>
+      <div id="status" class="status">正在加载归档任务……</div>
       <div id="content"></div>
     </div>
     <div id="modal-root"></div>
@@ -712,7 +712,7 @@
         theme: 'dark',
         calendarView: 'week',
         calendarDate: Date.now(),
-        locale: navigator.language || 'en-US',
+        locale: 'zh-CN',
       };
 
       const waitForPluginApi = async () => {
@@ -825,8 +825,8 @@
         elThemeToggle.dataset.theme = theme;
         elThemeToggle.innerHTML =
           theme === 'dark'
-            ? `<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z\"/></svg><span class=\"theme-label\">Dark</span>`
-            : `<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"M4.93 4.93l1.41 1.41\"/><path d=\"M17.66 17.66l1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"M4.93 19.07l1.41-1.41\"/><path d=\"M17.66 6.34l1.41-1.41\"/></svg><span class=\"theme-label\">Light</span>`;
+            ? `<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z\"/></svg><span class=\"theme-label\">深色</span>`
+            : `<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"M4.93 4.93l1.41 1.41\"/><path d=\"M17.66 17.66l1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"M4.93 19.07l1.41-1.41\"/><path d=\"M17.66 6.34l1.41-1.41\"/></svg><span class=\"theme-label\">浅色</span>`;
       };
 
       const setSegmentedValue = (container, value) => {
@@ -847,7 +847,7 @@
         });
       };
 
-      const getLocale = () => state.locale || navigator.language || 'en-US';
+      const getLocale = () => state.locale || 'zh-CN';
 
       const formatDate = (ts) => {
         if (!ts) return '-';
@@ -929,13 +929,13 @@
         const m = Math.floor((sec % 3600) / 60);
         const s = sec % 60;
         const parts = [];
-        if (h) parts.push(h + 'h');
-        if (m) parts.push(m + 'm');
-        if (s || parts.length === 0) parts.push(s + 's');
+        if (h) parts.push(h + ' 小时');
+        if (m) parts.push(m + ' 分钟');
+        if (s || parts.length === 0) parts.push(s + ' 秒');
         return parts.join(' ');
       };
 
-      const unassigned = 'Unassigned';
+      const unassigned = '未分配';
 
       const formatTags = (task) => {
         const ids = task.tagIds || [];
@@ -1050,16 +1050,16 @@
         const filteredFlat = filterTasks(flatAll, state.filter);
 
         if (!state.tasks.length) {
-          elStatus.textContent = 'No archived tasks found.';
+          elStatus.textContent = '未找到归档任务。';
           elContent.innerHTML = '';
           elCount.textContent = '';
           renderDetail();
           return;
         }
         if (state.screen === 'calendar') {
-          elCount.textContent = `${filteredFlat.length} of ${state.tasks.length} tasks`;
+          elCount.textContent = `显示 ${filteredFlat.length} / ${state.tasks.length} 个任务`;
           if (!filteredFlat.length) {
-            elStatus.textContent = 'No tasks match the current filter.';
+            elStatus.textContent = '没有符合当前筛选条件的任务。';
             elContent.innerHTML = '';
             renderDetail();
             return;
@@ -1074,9 +1074,9 @@
           state.viewMode === 'flat' ? filteredFlat : flatten(filteredTree);
 
         if (!filteredForView.length) {
-          elStatus.textContent = 'No tasks match the current filter.';
+          elStatus.textContent = '没有符合当前筛选条件的任务。';
           elContent.innerHTML = '';
-          elCount.textContent = `${filteredForView.length} of ${state.tasks.length} tasks`;
+          elCount.textContent = `显示 ${filteredForView.length} / ${state.tasks.length} 个任务`;
           renderDetail();
           return;
         }
@@ -1084,7 +1084,7 @@
         elStatus.textContent = '';
         const listToGroup = state.viewMode === 'parent' ? filteredTree : filteredFlat;
         const groups = groupTasks(listToGroup, state.group);
-        elCount.textContent = `${filteredForView.length} of ${state.tasks.length} tasks`;
+        elCount.textContent = `显示 ${filteredForView.length} / ${state.tasks.length} 个任务`;
 
         const frag = document.createDocumentFragment();
         groups.forEach((group) => {
@@ -1098,7 +1098,7 @@
           title.textContent = group.label;
           const count = document.createElement('span');
           count.className = 'muted';
-          count.textContent = `${group.tasks.length} task(s)`;
+          count.textContent = `${group.tasks.length} 个任务`;
           header.appendChild(title);
           header.appendChild(count);
           section.appendChild(header);
@@ -1119,7 +1119,7 @@
       }
 
       function renderCalendar(tasks) {
-        const calLocale = 'en-US';
+        const calLocale = getLocale();
         const byDay = new Map();
         tasks.forEach((t) => {
           const key = formatDayKey(getDoneOn(t));
@@ -1157,7 +1157,7 @@
           btn.type = 'button';
           btn.className = 'seg-btn';
           btn.dataset.value = mode;
-          btn.textContent = mode === 'week' ? 'Week' : 'Month';
+          btn.textContent = mode === 'week' ? '周' : '月';
           btn.classList.toggle('active', state.calendarView === mode);
           btn.addEventListener('click', () => {
             state.calendarView = mode;
@@ -1172,7 +1172,7 @@
         const prev = document.createElement('button');
         prev.type = 'button';
         prev.className = 'ghost btn-sm';
-        prev.textContent = 'Prev';
+        prev.textContent = '上一页';
         prev.addEventListener('click', () => {
           const nextDate =
             state.calendarView === 'week'
@@ -1184,7 +1184,7 @@
         const today = document.createElement('button');
         today.type = 'button';
         today.className = 'ghost btn-sm';
-        today.textContent = 'Today';
+        today.textContent = '今天';
         today.addEventListener('click', () => {
           state.calendarDate = Date.now();
           render();
@@ -1192,7 +1192,7 @@
         const next = document.createElement('button');
         next.type = 'button';
         next.className = 'ghost btn-sm';
-        next.textContent = 'Next';
+        next.textContent = '下一页';
         next.addEventListener('click', () => {
           const nextDate =
             state.calendarView === 'week'
@@ -1238,7 +1238,7 @@
           if (!dayTasks.length) {
             const empty = document.createElement('div');
             empty.className = 'calendar-empty';
-            empty.textContent = 'No tasks';
+            empty.textContent = '暂无任务';
             body.appendChild(empty);
           } else {
             dayTasks.forEach((task) => {
@@ -1246,7 +1246,7 @@
               item.className = 'calendar-task';
               const title = document.createElement('p');
               title.className = 'calendar-task-title';
-              title.textContent = task.title || '(untitled)';
+              title.textContent = task.title || '（未命名）';
               item.appendChild(title);
               item.addEventListener('click', () => openDetail(task, false));
               body.appendChild(item);
@@ -1280,7 +1280,7 @@
         header.className = 'task-header';
         const title = document.createElement('p');
         title.className = 'task-title';
-        title.textContent = task.title || '(untitled)';
+        title.textContent = task.title || '（未命名）';
         const statusWrap = document.createElement('div');
         statusWrap.className = 'row-actions';
         const doneOn = document.createElement('span');
@@ -1294,8 +1294,8 @@
         const meta = document.createElement('div');
         meta.className = 'meta';
         meta.innerHTML = `
-          <span>Project: ${task.projectId ? state.projects[task.projectId] || unassigned : unassigned}</span>
-          <span>Submitted: ${formatDate(task.created)}</span>
+          <span>项目：${task.projectId ? state.projects[task.projectId] || unassigned : unassigned}</span>
+          <span>创建时间：${formatDate(task.created)}</span>
         `;
         main.appendChild(meta);
 
@@ -1319,14 +1319,14 @@
           box.className = 'subtask-preview';
           const label = document.createElement('span');
           label.className = 'muted';
-          label.textContent = `Subtasks (${previewSubs.length})`;
+          label.textContent = `子任务（${previewSubs.length}）`;
           box.appendChild(label);
           previewSubs.slice(0, 2).forEach((st) => {
             const row = document.createElement('span');
             row.className = 'subtask-pill';
             const name = document.createElement('span');
             name.className = 'subtask-title';
-            name.textContent = st.title || '(untitled)';
+            name.textContent = st.title || '（未命名）';
             const done = document.createElement('span');
             done.className = 'muted';
             done.textContent = formatDate(st.doneOn);
@@ -1337,7 +1337,7 @@
           if (previewSubs.length > 2) {
             const more = document.createElement('span');
             more.className = 'muted';
-            more.textContent = `+${previewSubs.length - 2} more`;
+            more.textContent = `另有 ${previewSubs.length - 2} 项`;
             box.appendChild(more);
           }
           main.appendChild(box);
@@ -1348,16 +1348,16 @@
         const footerMeta = document.createElement('div');
         footerMeta.className = 'meta tight';
         footerMeta.innerHTML = `
-          <span>Done: ${formatDate(task.doneOn)}</span>
-          <span>Time spent: ${formatMs(task.timeSpent)}</span>
-          <span>Estimate: ${formatMs(task.timeEstimate)}</span>
+          <span>完成时间：${formatDate(task.doneOn)}</span>
+          <span>已用时间：${formatMs(task.timeSpent)}</span>
+          <span>预估时间：${formatMs(task.timeEstimate)}</span>
         `;
         const actions = document.createElement('div');
         actions.className = 'actions tight';
 
         const viewBtn = document.createElement('button');
         viewBtn.className = 'ghost';
-        viewBtn.textContent = 'View details';
+        viewBtn.textContent = '查看详情';
         viewBtn.addEventListener('click', () => openDetail(task, isTree));
 
         actions.appendChild(viewBtn);
@@ -1376,20 +1376,20 @@
           row.className = `tree-row tree-indent-${Math.min(depth, 4)}`;
           const name = document.createElement('div');
           name.className = 'tree-title';
-          name.textContent = child.title || '(untitled)';
+          name.textContent = child.title || '（未命名）';
           const time = document.createElement('span');
           time.className = 'muted';
           time.textContent = formatMs(child.timeSpent);
           const status = document.createElement('span');
           status.className = 'pill';
-          status.textContent = child.isDone ? 'Done' : 'Open';
+          status.textContent = child.isDone ? '已完成' : '未完成';
           const done = document.createElement('span');
           done.className = 'muted';
           done.textContent = formatDate(child.doneOn);
           const details = document.createElement('button');
           details.className = 'ghost btn-xs';
           details.type = 'button';
-          details.textContent = 'Details';
+          details.textContent = '详情';
           details.addEventListener('click', (e) => {
             e.stopPropagation();
             openDetail(child, true);
@@ -1426,10 +1426,10 @@
         const header = document.createElement('div');
         header.className = 'modal-header';
         const title = document.createElement('div');
-        title.innerHTML = `<div class="muted" style="margin-bottom:4px;">Archived task</div><div style="font-size:18px;font-weight:800;line-height:1.4;">${task.title || '(untitled)'}</div>`;
+        title.innerHTML = `<div class="muted" style="margin-bottom:4px;">归档任务</div><div style="font-size:18px;font-weight:800;line-height:1.4;">${task.title || '（未命名）'}</div>`;
         const close = document.createElement('button');
         close.className = 'close-btn';
-        close.textContent = 'Close';
+        close.textContent = '关闭';
         close.addEventListener('click', closeDetail);
         header.appendChild(title);
         header.appendChild(close);
@@ -1437,17 +1437,17 @@
 
         const kv = document.createElement('div');
         kv.className = 'kv';
-        kv.appendChild(kvItem('Status', task.isDone ? 'Done' : 'Open'));
-        kv.appendChild(kvItem('Done on', formatDate(task.doneOn)));
+        kv.appendChild(kvItem('状态', task.isDone ? '已完成' : '未完成'));
+        kv.appendChild(kvItem('完成时间', formatDate(task.doneOn)));
         if (task.parentId && state.taskById[task.parentId]) {
-          kv.appendChild(kvItem('Parent', state.taskById[task.parentId].title || '(untitled)'));
+          kv.appendChild(kvItem('父任务', state.taskById[task.parentId].title || '（未命名）'));
         }
-        kv.appendChild(kvItem('Project', task.projectId ? state.projects[task.projectId] || unassigned : unassigned));
-        kv.appendChild(kvItem('Tags', formatTags(task).join(', ') || unassigned));
-        kv.appendChild(kvItem('Issue', task.issueId || '-'));
-        kv.appendChild(kvItem('Time spent', formatMs(task.timeSpent)));
-        kv.appendChild(kvItem('Estimate', formatMs(task.timeEstimate)));
-        kv.appendChild(kvItem('Created', formatDate(task.created)));
+        kv.appendChild(kvItem('项目', task.projectId ? state.projects[task.projectId] || unassigned : unassigned));
+        kv.appendChild(kvItem('标签', formatTags(task).join('、') || unassigned));
+        kv.appendChild(kvItem('问题', task.issueId || '-'));
+        kv.appendChild(kvItem('已用时间', formatMs(task.timeSpent)));
+        kv.appendChild(kvItem('预估时间', formatMs(task.timeEstimate)));
+        kv.appendChild(kvItem('创建时间', formatDate(task.created)));
         modal.appendChild(kv);
 
         if (task.notes) {
@@ -1455,7 +1455,7 @@
           notesBox.className = 'section';
           const label = document.createElement('div');
           label.className = 'section-title';
-          label.textContent = 'Notes';
+          label.textContent = '备注';
           const notes = document.createElement('p');
           notes.className = 'notes';
           notes.textContent = task.notes;
@@ -1470,7 +1470,7 @@
           subBox.className = 'section subtasks';
           const label = document.createElement('div');
           label.className = 'section-title';
-          label.textContent = `Subtasks (${subs.length})`;
+          label.textContent = `子任务（${subs.length}）`;
           subBox.appendChild(label);
           subBox.appendChild(renderTree(subs, 1));
           modal.appendChild(subBox);
@@ -1482,7 +1482,7 @@
           attBox.className = 'section attachments';
           const label = document.createElement('div');
           label.className = 'section-title';
-          label.textContent = `Attachments (${atts.length})`;
+          label.textContent = `附件（${atts.length}）`;
           attBox.appendChild(label);
           atts.forEach((att) => {
             const row = document.createElement('div');
@@ -1491,7 +1491,7 @@
             link.href = att.path || '#';
             link.target = '_blank';
             link.rel = 'noreferrer';
-            link.textContent = att.title || att.path || '(attachment)';
+            link.textContent = att.title || att.path || '（附件）';
             const type = document.createElement('span');
             type.className = 'muted';
             type.textContent = att.type || '';
@@ -1544,7 +1544,7 @@
       }
 
       async function loadData() {
-        elStatus.textContent = 'Loading archived tasks...';
+        elStatus.textContent = '正在加载归档任务……';
         elContent.innerHTML = '';
         try {
           const PluginAPI = await waitForPluginApi();
@@ -1553,7 +1553,7 @@
             PluginAPI.getAllTags(),
             PluginAPI.getAllProjects(),
           ]);
-          state.locale = PluginAPI?.cfg?.lang?.code || navigator.language || 'en-US';
+          state.locale = 'zh-CN';
           state.tasks = tasks || [];
           state.taskById = Object.fromEntries(state.tasks.map((t) => [t.id, t]));
           state.tags = Object.fromEntries(tags.map((t) => [t.id, t.title]));
@@ -1561,7 +1561,7 @@
           render();
         } catch (err) {
           console.error(err);
-          elStatus.textContent = 'Failed to load archived tasks.';
+          elStatus.textContent = '加载归档任务失败。';
           elContent.innerHTML = '';
         }
       }
